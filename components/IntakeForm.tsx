@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
 import { FileUpload } from "@/components/ui/FileUpload";
-import { Loader2 } from "lucide-react";
+import { Loader2, Globe, User, Paperclip } from "lucide-react";
 
 export default function IntakeForm() {
   const router = useRouter();
@@ -144,108 +144,132 @@ export default function IntakeForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="space-y-7">
       {errors.form && (
-        <div className="rounded-xl bg-red-50 p-4 text-base text-destructive">
+        <div className="rounded-lg bg-red-50 border border-red-100 p-3.5 text-sm text-destructive">
           {errors.form}
         </div>
       )}
 
-      <Input
-        id="websiteName"
-        label="Website Name *"
-        placeholder="My Awesome Website"
-        value={websiteName}
-        onChange={(e) => setWebsiteName(e.target.value)}
-        error={errors.websiteName}
-        autoComplete="off"
-      />
+      {/* Section: Website Info */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2 pb-1 border-b border-border">
+          <Globe className="h-4 w-4 text-primary" />
+          <h2 className="text-sm font-semibold tracking-wide uppercase text-foreground/70">Website Details</h2>
+        </div>
 
-      <Input
-        id="desiredDomain"
-        label="Desired Domain *"
-        placeholder="myawesomesite.com"
-        value={desiredDomain}
-        onChange={(e) => setDesiredDomain(e.target.value)}
-        error={errors.desiredDomain}
-        autoComplete="off"
-        autoCapitalize="none"
-      />
+        <Input
+          id="websiteName"
+          label="Website Name *"
+          placeholder="e.g. My Business Website"
+          value={websiteName}
+          onChange={(e) => setWebsiteName(e.target.value)}
+          error={errors.websiteName}
+          autoComplete="off"
+        />
 
-      <Input
-        id="contactName"
-        label="Your Name *"
-        placeholder="John Doe"
-        value={contactName}
-        onChange={(e) => setContactName(e.target.value)}
-        error={errors.contactName}
-        autoComplete="name"
-      />
+        <Input
+          id="desiredDomain"
+          label="Desired Domain *"
+          placeholder="e.g. mybusiness.com"
+          value={desiredDomain}
+          onChange={(e) => setDesiredDomain(e.target.value)}
+          error={errors.desiredDomain}
+          autoComplete="off"
+          autoCapitalize="none"
+        />
 
-      <Input
-        id="contactEmail"
-        label="Your Email *"
-        type="email"
-        placeholder="john@example.com"
-        value={contactEmail}
-        onChange={(e) => setContactEmail(e.target.value)}
-        error={errors.contactEmail}
-        autoComplete="email"
-        inputMode="email"
-      />
+        <Input
+          id="adminEmail"
+          label="Admin Email for Website *"
+          type="email"
+          placeholder="e.g. admin@mybusiness.com"
+          value={adminEmail}
+          onChange={(e) => setAdminEmail(e.target.value)}
+          error={errors.adminEmail}
+          inputMode="email"
+        />
+      </div>
 
-      <Input
-        id="contactPhone"
-        label="Phone Number"
-        type="tel"
-        placeholder="(555) 123-4567"
-        value={contactPhone}
-        onChange={(e) => setContactPhone(e.target.value)}
-        error={errors.contactPhone}
-        autoComplete="tel"
-        inputMode="tel"
-      />
+      {/* Section: Contact Info */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2 pb-1 border-b border-border">
+          <User className="h-4 w-4 text-primary" />
+          <h2 className="text-sm font-semibold tracking-wide uppercase text-foreground/70">Your Contact Info</h2>
+        </div>
 
-      <Input
-        id="adminEmail"
-        label="Admin Email for Website *"
-        type="email"
-        placeholder="admin@myawesomesite.com"
-        value={adminEmail}
-        onChange={(e) => setAdminEmail(e.target.value)}
-        error={errors.adminEmail}
-        inputMode="email"
-      />
+        <Input
+          id="contactName"
+          label="Full Name *"
+          placeholder="John Doe"
+          value={contactName}
+          onChange={(e) => setContactName(e.target.value)}
+          error={errors.contactName}
+          autoComplete="name"
+        />
 
-      <Textarea
-        id="notes"
-        label="Additional Notes"
-        placeholder="Color preferences, reference websites, specific requirements..."
-        value={notes}
-        onChange={(e) => setNotes(e.target.value)}
-        rows={4}
-      />
+        <Input
+          id="contactEmail"
+          label="Email Address *"
+          type="email"
+          placeholder="john@example.com"
+          value={contactEmail}
+          onChange={(e) => setContactEmail(e.target.value)}
+          error={errors.contactEmail}
+          autoComplete="email"
+          inputMode="email"
+        />
 
-      <FileUpload
-        label="Logo"
-        accept="image/*"
-        files={logoFiles}
-        onChange={setLogoFiles}
-        error={errors.logo}
-        hint="JPEG, PNG, GIF, WebP, or SVG (max 10MB)"
-      />
+        <Input
+          id="contactPhone"
+          label="Phone Number"
+          type="tel"
+          placeholder="(555) 123-4567"
+          value={contactPhone}
+          onChange={(e) => setContactPhone(e.target.value)}
+          error={errors.contactPhone}
+          autoComplete="tel"
+          inputMode="tel"
+        />
+      </div>
 
-      <FileUpload
-        label="Additional Files"
-        accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv"
-        multiple
-        files={uploadFiles}
-        onChange={setUploadFiles}
-        error={errors.files}
-        hint="Images, PDF, Word, Excel, or text (max 25MB each)"
-      />
+      {/* Section: Files & Notes */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2 pb-1 border-b border-border">
+          <Paperclip className="h-4 w-4 text-primary" />
+          <h2 className="text-sm font-semibold tracking-wide uppercase text-foreground/70">Files & Notes</h2>
+        </div>
 
-      <div className="pt-2">
+        <Textarea
+          id="notes"
+          label="Additional Notes"
+          placeholder="Color preferences, reference websites, specific features you need..."
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          rows={4}
+        />
+
+        <FileUpload
+          label="Logo"
+          accept="image/*"
+          files={logoFiles}
+          onChange={setLogoFiles}
+          error={errors.logo}
+          hint="JPEG, PNG, GIF, WebP, or SVG (max 10MB)"
+        />
+
+        <FileUpload
+          label="Additional Files"
+          accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.csv"
+          multiple
+          files={uploadFiles}
+          onChange={setUploadFiles}
+          error={errors.files}
+          hint="Images, PDF, Word, Excel, or text (max 25MB each)"
+        />
+      </div>
+
+      <div className="pt-1">
         <Button
           type="submit"
           size="lg"
@@ -258,7 +282,7 @@ export default function IntakeForm() {
               Submitting...
             </>
           ) : (
-            "Submit Request"
+            "Submit Project Request"
           )}
         </Button>
       </div>

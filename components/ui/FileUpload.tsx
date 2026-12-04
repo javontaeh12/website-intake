@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Upload, X } from "lucide-react";
+import { Upload, X, FileText } from "lucide-react";
 import { useRef } from "react";
 
 interface FileUploadProps {
@@ -12,6 +12,12 @@ interface FileUploadProps {
   onChange: (files: File[]) => void;
   error?: string;
   hint?: string;
+}
+
+function formatSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 export function FileUpload({
@@ -40,21 +46,23 @@ export function FileUpload({
   }
 
   return (
-    <div className="space-y-2">
-      <label className="block text-base font-medium text-foreground">{label}</label>
+    <div className="space-y-1.5">
+      <label className="block text-sm font-semibold tracking-wide text-foreground/80 uppercase">{label}</label>
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
         className={cn(
-          "w-full rounded-2xl border-2 border-dashed border-border p-8 text-center transition-colors active:bg-primary/10",
+          "w-full rounded-lg border-2 border-dashed border-border bg-muted/50 p-6 text-center transition-all duration-200 active:border-primary active:bg-primary-light",
           error && "border-destructive"
         )}
       >
-        <Upload className="mx-auto mb-3 h-10 w-10 text-muted-foreground" />
-        <p className="text-base font-medium text-muted-foreground">
+        <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
+          <Upload className="h-5 w-5 text-primary" />
+        </div>
+        <p className="text-sm font-medium text-foreground/70">
           Tap to {multiple ? "select files" : "select a file"}
         </p>
-        {hint && <p className="mt-1.5 text-sm text-muted-foreground">{hint}</p>}
+        {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
       </button>
       <input
         ref={inputRef}
@@ -65,25 +73,31 @@ export function FileUpload({
         className="hidden"
       />
       {files.length > 0 && (
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-2 space-y-1.5">
           {files.map((file, i) => (
             <li
               key={`${file.name}-${i}`}
-              className="flex items-center justify-between rounded-xl bg-muted px-4 py-3 text-sm"
+              className="flex items-center justify-between rounded-lg border border-border bg-white px-3 py-2.5"
             >
-              <span className="truncate mr-3">{file.name}</span>
+              <div className="flex items-center gap-2.5 min-w-0">
+                <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium">{file.name}</p>
+                  <p className="text-xs text-muted-foreground">{formatSize(file.size)}</p>
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={() => removeFile(i)}
-                className="shrink-0 rounded-full p-2 active:bg-border"
+                className="shrink-0 ml-2 rounded-full p-1.5 text-muted-foreground active:bg-muted active:text-foreground"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" />
               </button>
             </li>
           ))}
         </ul>
       )}
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && <p className="text-xs font-medium text-destructive">{error}</p>}
     </div>
   );
 }

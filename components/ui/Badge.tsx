@@ -9,7 +9,7 @@ export function Badge({ className, ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold",
+        "inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-semibold tracking-wide uppercase",
         className
       )}
       {...props}

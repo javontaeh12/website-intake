@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/Card";
 import FileList from "@/components/FileList";
 import { formatDate } from "@/lib/utils";
-import { ArrowLeft, Download } from "lucide-react";
+import { ArrowLeft, Download, Globe, User, FileText, Settings } from "lucide-react";
 import Link from "next/link";
 
 interface Props {
@@ -58,36 +58,39 @@ export default function SubmissionDetail({ submission }: Props) {
     <div className="space-y-4 pb-8">
       <Link
         href="/admin"
-        className="inline-flex min-h-[44px] items-center text-base text-muted-foreground active:text-foreground"
+        className="inline-flex min-h-[44px] items-center text-sm font-medium text-muted-foreground active:text-foreground"
       >
-        <ArrowLeft className="mr-1.5 h-5 w-5" />
+        <ArrowLeft className="mr-1.5 h-4 w-4" />
         Back
       </Link>
 
       <div>
-        <div className="flex items-center gap-3 flex-wrap">
+        <div className="flex items-center gap-2.5 flex-wrap">
           <h2 className="text-xl font-bold">{submission.website_name}</h2>
           <Badge className={STATUS_COLORS[status]}>{STATUS_LABELS[status]}</Badge>
         </div>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="mt-1 text-xs text-muted-foreground">
           {formatDate(submission.created_at)}
         </p>
       </div>
 
-      {/* Status Selector */}
+      {/* Status */}
       <Card>
         <CardHeader>
-          <CardTitle>Status</CardTitle>
+          <div className="flex items-center gap-2">
+            <Settings className="h-3.5 w-3.5 text-primary" />
+            <CardTitle>Status</CardTitle>
+          </div>
         </CardHeader>
         <div className="grid grid-cols-2 gap-2">
           {STATUSES.map((s) => (
             <Button
               key={s}
-              variant={status === s ? "primary" : "secondary"}
+              variant={status === s ? "primary" : "outline"}
               size="sm"
               disabled={saving}
               onClick={() => updateStatus(s)}
-              className="w-full"
+              className="w-full text-xs"
             >
               {STATUS_LABELS[s]}
             </Button>
@@ -95,18 +98,21 @@ export default function SubmissionDetail({ submission }: Props) {
         </div>
       </Card>
 
-      {/* Contact Info */}
+      {/* Contact */}
       <Card>
         <CardHeader>
-          <CardTitle>Contact</CardTitle>
+          <div className="flex items-center gap-2">
+            <User className="h-3.5 w-3.5 text-primary" />
+            <CardTitle>Contact</CardTitle>
+          </div>
         </CardHeader>
-        <dl className="space-y-4 text-base">
+        <dl className="space-y-3.5 text-[15px]">
           <div>
-            <dt className="text-sm font-medium text-muted-foreground">Name</dt>
+            <dt className="text-xs font-semibold tracking-wide uppercase text-muted-foreground">Name</dt>
             <dd className="mt-0.5">{submission.contact_name}</dd>
           </div>
           <div>
-            <dt className="text-sm font-medium text-muted-foreground">Email</dt>
+            <dt className="text-xs font-semibold tracking-wide uppercase text-muted-foreground">Email</dt>
             <dd className="mt-0.5">
               <a href={`mailto:${submission.contact_email}`} className="text-primary active:underline">
                 {submission.contact_email}
@@ -115,7 +121,7 @@ export default function SubmissionDetail({ submission }: Props) {
           </div>
           {submission.contact_phone && (
             <div>
-              <dt className="text-sm font-medium text-muted-foreground">Phone</dt>
+              <dt className="text-xs font-semibold tracking-wide uppercase text-muted-foreground">Phone</dt>
               <dd className="mt-0.5">
                 <a href={`tel:${submission.contact_phone}`} className="text-primary active:underline">
                   {submission.contact_phone}
@@ -124,7 +130,7 @@ export default function SubmissionDetail({ submission }: Props) {
             </div>
           )}
           <div>
-            <dt className="text-sm font-medium text-muted-foreground">Admin Email</dt>
+            <dt className="text-xs font-semibold tracking-wide uppercase text-muted-foreground">Admin Email</dt>
             <dd className="mt-0.5">{submission.admin_email}</dd>
           </div>
         </dl>
@@ -133,18 +139,21 @@ export default function SubmissionDetail({ submission }: Props) {
       {/* Website Details */}
       <Card>
         <CardHeader>
-          <CardTitle>Website Details</CardTitle>
+          <div className="flex items-center gap-2">
+            <Globe className="h-3.5 w-3.5 text-primary" />
+            <CardTitle>Website Details</CardTitle>
+          </div>
         </CardHeader>
-        <dl className="space-y-4 text-base">
+        <dl className="space-y-3.5 text-[15px]">
           <div>
-            <dt className="text-sm font-medium text-muted-foreground">Desired Domain</dt>
+            <dt className="text-xs font-semibold tracking-wide uppercase text-muted-foreground">Desired Domain</dt>
             <dd className="mt-0.5">{submission.desired_domain}</dd>
           </div>
         </dl>
         {submission.notes && (
           <div className="mt-4">
-            <dt className="text-sm font-medium text-muted-foreground">Notes</dt>
-            <dd className="mt-1 whitespace-pre-wrap text-base">{submission.notes}</dd>
+            <dt className="text-xs font-semibold tracking-wide uppercase text-muted-foreground">Notes</dt>
+            <dd className="mt-1 whitespace-pre-wrap text-[15px] text-foreground/80">{submission.notes}</dd>
           </div>
         )}
       </Card>
@@ -157,18 +166,21 @@ export default function SubmissionDetail({ submission }: Props) {
           </CardHeader>
           <button
             onClick={handleLogoDownload}
-            className="flex w-full items-center justify-between rounded-xl border border-border bg-muted p-4 active:bg-border"
+            className="flex w-full items-center justify-between rounded-lg border border-border bg-muted p-3.5 active:bg-card-hover"
           >
-            <span className="truncate text-base">{submission.logo_filename}</span>
-            <Download className="ml-3 h-5 w-5 shrink-0 text-primary" />
+            <span className="truncate text-sm font-medium">{submission.logo_filename}</span>
+            <Download className="ml-3 h-4 w-4 shrink-0 text-primary" />
           </button>
         </Card>
       )}
 
-      {/* Additional Files */}
+      {/* Files */}
       <Card>
         <CardHeader>
-          <CardTitle>Files ({submission.submission_files.length})</CardTitle>
+          <div className="flex items-center gap-2">
+            <FileText className="h-3.5 w-3.5 text-primary" />
+            <CardTitle>Files ({submission.submission_files.length})</CardTitle>
+          </div>
         </CardHeader>
         <FileList files={submission.submission_files} />
       </Card>

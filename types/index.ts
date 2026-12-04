@@ -48,8 +48,8 @@ export const STATUS_LABELS: Record<SubmissionStatus, string> = {
 };
 
 export const STATUS_COLORS: Record<SubmissionStatus, string> = {
-  new: "bg-blue-100 text-blue-800",
-  reviewed: "bg-yellow-100 text-yellow-800",
-  in_progress: "bg-purple-100 text-purple-800",
-  completed: "bg-green-100 text-green-800",
+  new: "bg-blue-50 text-blue-700 border border-blue-200",
+  reviewed: "bg-amber-50 text-amber-700 border border-amber-200",
+  in_progress: "bg-violet-50 text-violet-700 border border-violet-200",
+  completed: "bg-emerald-50 text-emerald-700 border border-emerald-200",
 };

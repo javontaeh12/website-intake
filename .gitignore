@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Left out of git at the 2026-12-04 checkpoint (backups, logs, secrets, dumps)
+*.bak
+*.bak-*

@@ -9,9 +9,9 @@ interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ className, label, error, id, ...props }, ref) => {
     return (
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         {label && (
-          <label htmlFor={id} className="block text-base font-medium text-foreground">
+          <label htmlFor={id} className="block text-sm font-semibold tracking-wide text-foreground/80 uppercase">
             {label}
           </label>
         )}
@@ -19,13 +19,13 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           id={id}
           className={cn(
-            "w-full rounded-xl border border-border bg-white px-4 py-3.5 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 min-h-[120px] resize-y",
-            error && "border-destructive focus:border-destructive focus:ring-destructive/20",
+            "w-full rounded-lg border border-border bg-white px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/60 transition-colors duration-200 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 min-h-[120px] resize-y",
+            error && "border-destructive focus:border-destructive focus:ring-destructive/15",
             className
           )}
           {...props}
         />
-        {error && <p className="text-sm text-destructive">{error}</p>}
+        {error && <p className="text-xs font-medium text-destructive">{error}</p>}
       </div>
     );
   }

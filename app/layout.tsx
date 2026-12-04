@@ -13,14 +13,16 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
+  themeColor: "#1a1a2e",
 };
 
 export const metadata: Metadata = {
-  title: "Website Intake Form",
-  description: "Submit your website design requirements",
+  title: "Website Project Intake | Professional Web Design",
+  description: "Submit your website design project requirements",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "default",
+    statusBarStyle: "black-translucent",
+    title: "Web Intake",
   },
 };
 
